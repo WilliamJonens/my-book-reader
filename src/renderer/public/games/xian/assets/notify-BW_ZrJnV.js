@@ -1,0 +1,1 @@
+var e=null;function t(t){e=t}function n(t,n=`info`,r,i){e?.toast(t,n,r,i)}export{t as n,n as t};

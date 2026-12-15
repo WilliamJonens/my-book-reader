@@ -40,10 +40,19 @@ function showWindow(): void {
   mainWindow?.focus()
 }
 
-function createWindow(size: { width: number; height: number }): void {
+/*** 兼容旧配置：早期版本只保存窗口宽高。 */
+type SavedWindowBounds = Electron.Size & Partial<Electron.Point>
+
+function createWindow({ width, height, x, y }: SavedWindowBounds): void {
+  /*** 原位置仍在某个显示器的工作区内时恢复坐标。 */
+  const visible = x !== undefined && y !== undefined && screen.getAllDisplays().some(({ workArea }) =>
+    x < workArea.x + workArea.width && x + width > workArea.x &&
+    y < workArea.y + workArea.height && y + height > workArea.y
+  )
   mainWindow = new BrowserWindow({
-    width: size.width,
-    height: size.height,
+    width,
+    height,
+    ...(visible ? { x, y } : {}),
     title: 'my-book阅读器',
     minWidth: 220,
     minHeight: 130,
@@ -107,7 +116,7 @@ app.whenReady().then(async () => {
     progress: Record<string, number>
     lastBookPath: string
     lastEncoding: string
-    windowSize: { width: number; height: number }
+    windowSize: SavedWindowBounds
     zhihuCookie: string
     tiebaForums: string[]
   }>({ defaults: { settings: defaultSettings, progress: {}, lastBookPath: '', lastEncoding: '', windowSize: { width: 760, height: 620 }, zhihuCookie: '', tiebaForums: [] } })
@@ -140,10 +149,11 @@ app.whenReady().then(async () => {
     return { ok: true, data: true }
   })
   ipcMain.handle('zhihu:clear-cookie', () => { store.set('zhihuCookie', '') })
-  ipcMain.handle('zhihu:feed', (_event, next?: string) => zhihu.feed(next))
+  ipcMain.handle('zhihu:feed', (_event, next?: string, refresh?: boolean) => zhihu.feed(next, refresh))
   ipcMain.handle('zhihu:detail', (_event, type: ZhihuContentType, id: string) => zhihu.detail(type, id))
   ipcMain.handle('zhihu:comments', (_event, type: ZhihuContentType, id: string, next?: string) => zhihu.comments(type, id, next))
   ipcMain.handle('zhihu:replies', (_event, id: string, next?: string) => zhihu.replies(id, next))
+  ipcMain.handle('zhihu:stickers', () => zhihu.stickers())
   ipcMain.handle('zhihu:image', (_event, url: string) => zhihu.image(url))
   const progressKey = (path: string): string => Buffer.from(path).toString('base64url')
   const getProgress = (path: string): number => store.get('progress')[progressKey(path)] ?? 0
@@ -179,19 +189,25 @@ app.whenReady().then(async () => {
   const sendCommand = (command: ReaderCommand): void => {
     mainWindow?.webContents.send('reader:command', command)
   }
+  /*** 游戏内右键沿用返回主菜单；扫雷保留右键插旗操作。 */
+  mainWindow?.webContents.on('context-menu', (_event, params) => {
+    if (!params.frameURL.includes('/games/') || params.frameURL.includes('/games/minesweeper/')) return
+    Menu.buildFromTemplate([
+      { label: '返回主菜单', click: () => sendCommand('return-home') }
+    ]).popup({ window: mainWindow! })
+  })
   let resizeSession: { edge: string; bounds: Electron.Rectangle; cursor: Electron.Point } | null = null
   let moveSession: { bounds: Electron.Rectangle; cursor: Electron.Point } | null = null
 
   electronApp.setAppUserModelId('com.mybook.reader')
   app.on('browser-window-created', (_, window) => optimizer.watchWindowShortcuts(window))
   createWindow(store.get('windowSize'))
-  /*** 所有阅读板块共用窗口尺寸，缩放结束和关闭时都保存。 */
-  const saveWindowSize = (): void => {
+  /*** 保存常规窗口的位置和尺寸，最小化后退出也能恢复。 */
+  const saveWindowBounds = (): void => {
     if (!mainWindow) return
-    const [width, height] = mainWindow.getSize()
-    store.set('windowSize', { width, height })
+    store.set('windowSize', mainWindow.getNormalBounds())
   }
-  mainWindow?.on('close', saveWindowSize)
+  mainWindow?.on('close', saveWindowBounds)
   registerBossKey(store.get('settings'))
 
   ipcMain.handle('reader:context-menu', (_event, hasSelection: boolean, view: ReaderView): Promise<void> => {
@@ -287,7 +303,7 @@ app.whenReady().then(async () => {
     })
   })
   ipcMain.on('reader:resize-end', () => {
-    if (resizeSession) saveWindowSize()
+    if (resizeSession) saveWindowBounds()
     resizeSession = null
   })
   ipcMain.on('reader:move-start', () => {

@@ -1,0 +1,1 @@
+import{Q as e,V as t,a as n,i as r}from"./vendor-vue-DUfiv7JE.js";function i(e){return typeof e==`string`?e:``}function a(a,o){let s=r(),c=n(),l=new Set(a.map(e=>e.id)),u=i(s.query.tab),d=e(l.has(u)?u:o);return t(()=>s.query.tab,e=>{let t=i(e);d.value=l.has(t)?t:o}),t(d,e=>{i(s.query.tab)!==e&&c.replace({query:{...s.query,tab:e}})}),d}export{a as t};

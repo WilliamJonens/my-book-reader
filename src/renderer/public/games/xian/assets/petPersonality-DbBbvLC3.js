@@ -1,0 +1,1 @@
+import{Zr as e}from"./content-D_iZ7cIE.js";function t(t){return e.effectsOf(t)}export{t};

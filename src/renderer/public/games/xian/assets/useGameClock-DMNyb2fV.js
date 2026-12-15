@@ -1,0 +1,1 @@
+import{M as e,N as t}from"./vendor-vue-DUfiv7JE.js";import{l as n}from"./player-CLTA678Y.js";function r(e,t=1e3){let r=setInterval(()=>{n.value||e()},t);return()=>clearInterval(r)}function i(n,i=1e3){let a;e(()=>{a=r(n,i)}),t(()=>a?.())}export{i as n,r as t};

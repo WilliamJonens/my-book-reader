@@ -1,0 +1,1 @@
+function e(e){return Number.isFinite(e)?`×${(Math.round(e*100)/100).toFixed(2).replace(/\.?0+$/,``)}`:`—`}export{e as t};

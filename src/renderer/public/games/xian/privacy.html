@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>隐私政策 · 玄枢录</title>
+    <meta name="description" content="《玄枢录》隐私政策 " />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="./favicon.ico" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="隐私政策 · 玄枢录" />
+    <meta property="og:description" content="存档只保存在你自己的设备上，不上传、不同步。" />
+    <style>
+      /* 水墨色板 —— 与游戏内 style.css 的 :root 保持一致(改那边就得改这边,
+         两处是手抄关系;游戏内的调色板判据会核对这张表的值) */
+      :root {
+        --paper: rgb(243 239 228);
+        --paper-deep: rgb(234 228 211);
+        --paper-dark: rgb(221 213 194);
+        --ink: rgb(41 39 34);
+        --ink-soft: rgb(74 70 61);
+        --ink-faint: rgb(105 100 88);
+        --cinnabar: rgb(168 63 57);
+        --qing: rgb(44 90 125);
+        --gold-ink: rgb(123 97 47);
+        --jade: rgb(84 106 88);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        color: var(--ink-soft);
+        font-family:
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Microsoft YaHei",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 15px;
+        line-height: 1.9;
+        /* 宣纸纹理：两层极淡的径向渐变叠出不均匀的纸面 */
+        background-image:
+          radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.5) 0%, transparent 45%),
+          radial-gradient(circle at 80% 70%, rgb(221 213 194 / 0.35) 0%, transparent 50%);
+        background-attachment: fixed;
+      }
+
+      .scroll {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 4rem;
+      }
+
+      /* ── 页眉 ── */
+      header {
+        text-align: center;
+        padding-bottom: 1.75rem;
+        border-bottom: 1px solid var(--paper-dark);
+        margin-bottom: 2.25rem;
+      }
+
+      .seal {
+        display: inline-block;
+        padding: 0.25rem 0.85rem;
+        margin-bottom: 1rem;
+        background: var(--cinnabar);
+        color: var(--paper);
+        font-size: 0.8rem;
+        letter-spacing: 0.35em;
+        text-indent: 0.35em;
+        border-radius: 2px;
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+        font-size: clamp(1.75rem, 5vw, 2.4rem);
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: 0.12em;
+      }
+
+      .subtitle {
+        margin: 0 0 1.25rem;
+        color: var(--ink-faint);
+        font-size: 0.9rem;
+        letter-spacing: 0.05em;
+      }
+
+      .dates {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        color: var(--ink-faint);
+        font-size: 0.8rem;
+      }
+
+      /* ── 核心结论 ── */
+      .creed {
+        margin: 0 0 2.5rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--paper-deep);
+        border-left: 3px solid var(--cinnabar);
+        border-radius: 3px;
+      }
+
+      .creed p {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.02rem;
+      }
+
+      .creed strong {
+        color: var(--cinnabar);
+        font-weight: 600;
+      }
+
+      /* ── 章节 ── */
+      section {
+        margin-bottom: 2.5rem;
+      }
+
+      h2 {
+        margin: 0 0 0.9rem;
+        padding-left: 0.75rem;
+        border-left: 3px solid var(--gold-ink);
+        font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: 0.06em;
+      }
+
+      h3 {
+        margin: 1.5rem 0 0.6rem;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0 0 0.85rem;
+      }
+
+      ul {
+        margin: 0 0 0.85rem;
+        padding-left: 1.35rem;
+      }
+
+      li {
+        margin-bottom: 0.3rem;
+      }
+
+      li::marker {
+        color: var(--ink-faint);
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      a {
+        color: var(--qing);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+
+      a:hover,
+      a:focus-visible {
+        color: var(--cinnabar);
+      }
+
+      code {
+        padding: 0.1em 0.4em;
+        background: var(--paper-deep);
+        border-radius: 3px;
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        font-size: 0.86em;
+        color: var(--ink);
+      }
+
+      /* ── 表格 ── */
+      .table-wrap {
+        overflow-x: auto;
+        margin-bottom: 0.85rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        min-width: 22rem;
+      }
+
+      th,
+      td {
+        padding: 0.6rem 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid var(--paper-dark);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--paper-deep);
+        color: var(--ink);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      /* ── 提示块 ── */
+      .note {
+        margin: 0 0 0.85rem;
+        padding: 0.85rem 1.1rem;
+        background: var(--paper-deep);
+        border-left: 3px solid var(--qing);
+        border-radius: 3px;
+        font-size: 0.92rem;
+      }
+
+      .note.warn {
+        border-left-color: var(--gold-ink);
+      }
+
+      .note :last-child {
+        margin-bottom: 0;
+      }
+
+      /* ── 页脚 ── */
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--paper-dark);
+        text-align: center;
+        color: var(--ink-faint);
+        font-size: 0.82rem;
+      }
+
+      footer p {
+        margin: 0 0 0.4rem;
+      }
+
+      .yes {
+        color: var(--cinnabar);
+        font-weight: 600;
+      }
+
+      .no {
+        color: var(--jade);
+        font-weight: 600;
+      }
+
+      @media (max-width: 480px) {
+        .scroll {
+          padding: 2rem 1rem 3rem;
+        }
+        body {
+          font-size: 14.5px;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          background-image: none;
+        }
+        .scroll {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scroll">
+      <header>
+        <div class="seal">玄枢录</div>
+        <h1>隐私政策</h1>
+        <p class="subtitle">适用于网页版 · Windows 桌面版 · Android 版</p>
+        <div class="dates">
+          <span>生效日期：2026 年 9 月 4 日</span>
+          <span>最后更新：2026 年 9 月 4 日</span>
+        </div>
+      </header>
+
+      <div class="creed">
+        <p>
+          本政策的核心结论：<strong
+            >你的游戏存档只存在你自己的设备上，我们不收集、也无法读取它。</strong
+          >
+        </p>
+        <p style="margin-top: 0.6rem; font-size: 0.94rem">
+          游戏没有账号体系，不上传存档，不做云同步，<strong>也不接入任何第三方服务</strong>：页面不加载外部脚本、不发任何外部请求，断网与联网的表现完全一致（详见<a
+            href="#third-party"
+            >第六节</a
+          >）。
+        </p>
+      </div>
+
+      <section>
+        <h2>一、简介</h2>
+        <p>《玄枢录》是一款<strong>纯单机</strong>的文字修仙放置游戏。我们尊重并保护你的隐私。</p>
+        <p>
+          本政策说明游戏如何处理（以及为何几乎不处理）你的数据。游戏为开源项目，你可以在
+          <a href="https://github.com/pplmx/xian" target="_blank" rel="noopener noreferrer"
+            >GitHub 仓库</a
+          >
+          中逐行核对本政策的每一条声明。
+        </p>
+      </section>
+
+      <section>
+        <h2>二、我们不收集哪些信息</h2>
+        <p>游戏<strong>不会</strong>收集、也不会向我们发送以下任何信息：</p>
+        <ul>
+          <li>姓名、手机号、邮箱、身份证件等身份信息</li>
+          <li>设备标识符（IMEI、Android ID、广告 ID、MAC 地址等）</li>
+          <li>精确位置信息</li>
+          <li>通讯录、短信、通话记录</li>
+          <li>相册、摄像头、麦克风</li>
+          <li>应用列表、剪贴板内容</li>
+          <li>你的游戏存档内容（道号、境界、装备、进度等一概不上传）</li>
+        </ul>
+        <p>游戏不要求注册或登录，不存在账号，我们没有任何可以标识到你个人的资料。</p>
+        <div class="note">
+          <p>
+            没有例外：页面不加载任何外部脚本，也不发起任何外部请求——所以上述任何一项都不会因为"访问"而离开你的设备。详见<a
+              href="#third-party"
+              >第六节</a
+            >。
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>三、游戏在你设备上保存了什么</h2>
+        <p>游戏需要记住你的存档，这些数据<strong>只写在你自己的设备上</strong>：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>类别</th>
+                <th>具体内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>游戏进度</td>
+                <td>
+                  道号、境界、修为、寿元、灵根、天赋、装备、功法、洞府、灵兽、任务、成就、图鉴、转世与终局进度
+                </td>
+              </tr>
+              <tr>
+                <td>游戏设置</td>
+                <td>音量、音效开关、动效强度、战报播放速度、界面偏好等</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          这些内容全部由你自己在游戏中产生，其中「道号」由你自行输入——请不要填写真实姓名或任何个人敏感信息，游戏不需要它们。
+        </p>
+      </section>
+
+      <section>
+        <h2>四、数据存储在哪里</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>平台</th>
+                <th>存储位置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>网页版</td>
+                <td>浏览器的 <code>localStorage</code>（属于你访问游戏所用的那个浏览器）</td>
+              </tr>
+              <tr>
+                <td>Windows 版</td>
+                <td>应用自身的用户数据目录（Electron 本地存储，不出本机）</td>
+              </tr>
+              <tr>
+                <td>Android 版</td>
+                <td>应用私有目录内的 WebView 本地存储（其他应用无法读取）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>补充说明：</p>
+        <ul>
+          <li>存档在写入前会经 <strong>AES 加密</strong>处理，避免被随意翻阅或篡改。</li>
+          <li>存档<strong>不会</strong>上传到任何服务器，也不会在你的多个设备之间同步。</li>
+          <li>
+            Android
+            版已关闭系统自动备份与换机迁移，避免存档经系统云服务跨设备同步；换设备请使用游戏内的「导出
+            / 导入」。
+          </li>
+        </ul>
+        <div class="note warn">
+          <p>
+            <strong>清除浏览器缓存 / 站点数据会删除网页版存档；卸载客户端会删除本地存档。</strong
+            >请在游戏「设置」中定期导出备份。
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>五、游戏本体不与服务器通信</h2>
+        <p>游戏的<strong>玩法逻辑完全在你的设备上运行</strong>，不需要联网：</p>
+        <ul>
+          <li>
+            游戏代码不向任何服务器发送请求（无 <code>fetch</code>、无
+            <code>XMLHttpRequest</code>、无第三方请求库）。
+          </li>
+          <li>没有账号服务器、没有排行榜服务器、没有云存档服务器。</li>
+          <li>
+            不做在线校验，也不发任何外部请求：断网与联网的表现完全一致，<strong>全部游戏功能正常</strong>——修炼、战斗、历练、存读档都不受影响。
+          </li>
+          <li>游戏素材（图片、音频、字体）全部随包提供，不从外部 CDN 加载。</li>
+        </ul>
+        <div class="note">
+          <p>
+            Android 版首次启动时会做一次<strong>只在设备内部</strong>进行的存档迁移（见<a
+              href="#platforms"
+              >第七节</a
+            >），不涉及网络。除此之外，游戏不产生任何网络通信——断网与联网的表现完全一致。
+          </p>
+        </div>
+      </section>
+
+      <section id="third-party">
+        <h2>六、第三方服务：无</h2>
+        <p>
+          <strong>本站不接入任何第三方服务。</strong>没有流量统计、没有广告与推送
+          SDK、没有用户画像与个性化推荐——页面不加载任何外部脚本，也不发起任何外部请求。
+        </p>
+
+        <h3>这意味着什么</h3>
+        <ul>
+          <li>
+            打开游戏、在游戏里切换界面、断网、联网——产生的网络行为完全一致（都为<strong>零</strong>）；
+          </li>
+          <li>
+            你的
+            IP、浏览器信息、访问来路不会因为"玩游戏"而被发送给任何人（承载本站的服务器按行业惯例可能留下标准访问日志，见第七节的补充说明）；
+          </li>
+          <li>
+            若将来需要了解使用情况，只可能采用<strong>保存在你本机</strong>的计数（在存档里，不联网、不上传），并且一定会在本节与更新记录里写明。
+          </li>
+        </ul>
+
+        <h3>你可以自己验证</h3>
+        <p>
+          游戏是开源项目：在
+          <a href="https://github.com/pplmx/xian" target="_blank" rel="noopener noreferrer"
+            >GitHub 仓库</a
+          >
+          里搜索
+          <code>http</code>
+          就能核对页面与代码里没有外部请求；仓库里还有一条常驻判据——每次发布前跑一遍排版、冒烟与离线三道浏览器自检，其中会把页面发出的<strong>外域请求</strong>数出来，不为零就红。
+        </p>
+      </section>
+
+      <section id="platforms">
+        <h2>七、各平台的补充说明</h2>
+
+        <h3>Android 版关于权限</h3>
+        <p>安装包中声明了以下两项权限：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>权限</th>
+                <th>是否实际使用</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>INTERNET</code></td>
+                <td><span class="yes">是</span></td>
+                <td>仅一处用途：首次启动的本地存档迁移（见下）——不涉及网络</td>
+              </tr>
+              <tr>
+                <td><code>WRITE_EXTERNAL_STORAGE</code></td>
+                <td><span class="yes">是（仅 Android 8~9）</span></td>
+                <td>
+                  仅在你主动导出存档时写入「文档」目录；该权限限定到 Android 9（API 28），Android 10
+                  及以上不申请
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>关于首次启动的存档迁移</strong
+          >：为了让早期版本的玩家不丢失进度，应用在首次启动时会执行一次存档迁移——在你的设备内部临时启动一个<strong>只监听本机回环地址（localhost）</strong>的服务，读取旧版本遗留的存档数据，随即关闭。
+        </p>
+        <p>需要如实说明的几点：</p>
+        <ul>
+          <li>
+            整个过程<strong>完全在你的设备内部完成</strong>，数据不经过任何外部网络，不发送给我们，也不发送给任何第三方。
+          </li>
+          <li>Android 系统规定，即使只监听本机回环地址也必须声明 <code>INTERNET</code> 权限。</li>
+          <li>
+            迁移<strong>只执行一次</strong>，完成后不再启动；全新安装且无旧存档的用户会直接跳过该流程。
+          </li>
+          <li>
+            Android 网络安全配置默认拒绝所有明文 HTTP，只为本机迁移放行
+            <code>localhost</code>；迁移服务也只绑定回环地址，不对局域网开放。
+          </li>
+        </ul>
+        <p>
+          除上述本地回环迁移外，游戏不进行任何网络通信。你可以自行验证：拔掉网线（或开飞行模式）后功能完全正常——因为它本来就不需要网络。
+        </p>
+        <p>
+          除 Android 8~9
+          写入「文档」所需的受限存储权限外，游戏未申请位置、相机、麦克风、通讯录、电话等其他敏感权限。
+        </p>
+
+        <h3>Windows 桌面版</h3>
+        <p>
+          由 Electron
+          打包为本地应用，<strong>不含自动更新、不含崩溃上报</strong>。存档等全部游戏数据留在本机，也不加载任何外部脚本。
+        </p>
+
+        <h3>网页版的托管说明</h3>
+        <p>
+          网页版是纯静态站点。还需如实告知：当你用浏览器访问任何网站时，承载该网站的服务器与网络服务商可能按照行业惯例产生标准的服务器访问日志（例如
+          IP 地址、访问时间、浏览器 User-Agent）。这属于 Web
+          访问的固有技术特性，<strong>游戏代码本身不读取、不采集、不使用这类数据</strong>，我们也不会将其与你的游戏内容关联。
+        </p>
+      </section>
+
+      <section>
+        <h2>八、你对数据的控制权</h2>
+        <p>你对自己的存档拥有完全控制权，随时可在游戏「设置」中：</p>
+        <ul>
+          <li>
+            <strong>导出存档</strong> —— 生成
+            <code>xuanshu-&lt;时间戳&gt;.save</code> 文件保存到你的设备，用于备份或迁移。
+          </li>
+          <li><strong>导入存档</strong> —— 从之前导出的文件恢复进度。</li>
+          <li><strong>清空数据</strong> —— 一键删除全部游戏数据，操作立即生效且不可撤销。</li>
+        </ul>
+        <p>
+          此外，你也可以通过清除浏览器站点数据（网页版）或卸载应用（客户端）来彻底删除全部数据。<strong
+            >数据删除后不可恢复，我们也没有任何副本可供找回。</strong
+          >
+        </p>
+      </section>
+
+      <section>
+        <h2>九、未成年人保护</h2>
+        <p>
+          游戏不收集可识别到个人的信息，不要求注册、不索取身份资料，也不接入任何第三方统计或画像服务，因此不存在需要监护人单独同意的个人信息处理行为。
+        </p>
+        <p>
+          我们不针对未成年人进行任何形式的定向推送或数据采集。若监护人对本游戏的数据处理有任何疑问，欢迎通过下方渠道联系我们。
+        </p>
+      </section>
+
+      <section>
+        <h2>十、政策的更新</h2>
+        <p>
+          若本政策发生变更，我们会更新本页面顶部的「最后更新」日期。由于本页面随开源仓库一同发布，你可以在
+          <a
+            href="https://github.com/pplmx/xian/commits/main/public/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >提交历史</a
+          >
+          中查看本政策的全部修订记录，逐字比对每一次改动。
+        </p>
+      </section>
+
+      <section>
+        <h2>十一、联系我们</h2>
+        <p>若你对本隐私政策有任何疑问、意见或投诉，可通过以下方式联系：</p>
+        <ul>
+          <li>
+            <strong>GitHub Issues</strong>：<a
+              href="https://github.com/pplmx/xian/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >github.com/pplmx/xian/issues</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>《玄枢录》—— 玄之又玄 · 众妙之门</p>
+        <p><a href="./">返回游戏</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

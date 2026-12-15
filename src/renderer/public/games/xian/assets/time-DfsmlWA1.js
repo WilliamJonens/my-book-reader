@@ -1,0 +1,1 @@
+function e(){let e=new Date;return`${e.getFullYear()}-${e.getMonth()+1}-${e.getDate()}`}function t(){let e=new Date;return e.getFullYear()*1e4+(e.getMonth()+1)*100+e.getDate()}function n(e){let t=new Date(e);return`${t.getMonth()+1}月${t.getDate()}日`}export{t as n,e as r,n as t};

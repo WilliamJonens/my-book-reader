@@ -1,0 +1,1 @@
+var e=/^var\(--color-([a-z0-9-]+)\)$/,t=/^#[0-9a-fA-F]{6}$/;function n(n,r){let i=Math.min(1,Math.max(0,r)),a=n.trim(),o=e.exec(a);return o?`rgb(var(--color-${o[1]}-rgb) / ${i})`:t.test(a)?`${a}${Math.round(i*255).toString(16).padStart(2,`0`)}`:a}export{n as t};

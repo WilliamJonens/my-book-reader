@@ -34,7 +34,7 @@ export interface SettingsResult {
   error?: string
 }
 
-export type ReaderView = 'home' | 'book' | 'zhihu' | 'tieba'
+export type ReaderView = 'home' | 'book' | 'zhihu' | 'tieba' | 'games'
 export type ReaderCommand = 'return-home' | 'open-book' | 'toggle-menu' | 'toggle-hide-on-leave' | 'settings' | 'previous-page' | 'next-page'
 
 export interface ReaderApi {
@@ -47,10 +47,11 @@ export interface ReaderApi {
   getZhihuCookieStatus: () => Promise<boolean>
   saveZhihuCookie: (cookie: string) => Promise<ZhihuResult<boolean>>
   clearZhihuCookie: () => Promise<void>
-  getZhihuFeed: (next?: string) => Promise<ZhihuResult<ZhihuPage<ZhihuFeedItem>>>
+  getZhihuFeed: (next?: string, refresh?: boolean) => Promise<ZhihuResult<ZhihuPage<ZhihuFeedItem>>>
   getZhihuDetail: (type: ZhihuContentType, id: string) => Promise<ZhihuResult<ZhihuFeedItem>>
   getZhihuComments: (type: ZhihuContentType, id: string, next?: string) => Promise<ZhihuResult<ZhihuPage<ZhihuComment>>>
   getZhihuReplies: (id: string, next?: string) => Promise<ZhihuResult<ZhihuPage<ZhihuComment>>>
+  getZhihuStickers: () => Promise<ZhihuResult<Record<string, string>>>
   getZhihuImage: (url: string) => Promise<ZhihuResult<string>>
   getSettings: () => Promise<ReaderSettings>
   saveSettings: (settings: ReaderSettings) => Promise<SettingsResult>

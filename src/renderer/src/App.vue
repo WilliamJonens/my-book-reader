@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import type { ComponentPublicInstance } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import type { BookData, ReaderCommand, ReaderSettings, ReaderView } from '../../shared/reader'
 import SettingsPanel from './components/SettingsPanel.vue'
 import ZhihuFeed from './components/ZhihuFeed.vue'
 import TiebaFeed from './components/TiebaFeed.vue'
+import GameHub from './components/GameHub.vue'
 import { eventToShortcut } from './utils/keyboard'
 
 /*** 当前阅读的小说与本地设置。 */
@@ -245,6 +246,35 @@ function onMouseEnter(): void {
   stopAutoScroll()
 }
 
+/*** 各板块按窗口边界校正隐藏状态，补回 iframe 或切换板块时漏掉的进出事件。 */
+watch(
+  () => settings.value?.hideOnLeave === true && !moving.value && !resizing.value && !contextMenuOpen.value,
+  (enabled, _, onCleanup) => {
+    if (!enabled) return
+    /*** 关闭移出隐藏或开始窗口交互时取消本轮查询。 */
+    let cancelled = false
+    let cursorTimer: ReturnType<typeof setTimeout> | undefined
+    onCleanup(() => {
+      cancelled = true
+      clearTimeout(cursorTimer)
+    })
+
+    /*** 每次查询完成后再安排下一次，避免同时等待多条 IPC。 */
+    async function syncCursor(): Promise<void> {
+      const outside = await window.api.isCursorOutside()
+      if (cancelled) return
+      if (outside !== stealthHidden.value) {
+        if (outside) onMouseLeave()
+        else onMouseEnter()
+      }
+      cursorTimer = setTimeout(syncCursor, 100)
+    }
+
+    void syncCursor()
+  },
+  { flush: 'sync' }
+)
+
 /*** 保存设置，老板键占用时保留原值并提示用户。 */
 async function updateSettings(patch: Partial<ReaderSettings>): Promise<void> {
   if (!settings.value) return
@@ -384,7 +414,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="shell" :class="{ fullyTransparent: settings?.backgroundOpacity === 0 }" :style="shellStyle" @mouseleave="onMouseLeave" @mouseenter="onMouseEnter" @contextmenu.prevent="openContextMenu">
+  <main class="shell" :class="{ fullyTransparent: settings?.backgroundOpacity === 0 }" :style="shellStyle"
+    @mouseleave="onMouseLeave" @mouseenter="onMouseEnter" @contextmenu.prevent="openContextMenu">
     <!-- 顶部始终保留 10 像素透明区域，用于拖动窗口。 -->
     <div class="drag-strip" aria-hidden="true" @pointerdown="startMove" @pointermove="moveWindow" @pointerup="endMove" @pointercancel="endMove" @lostpointercapture="endMove"></div>
     <!-- 窗口边缘拖动区在透明窗口中提供缩放操作。 -->
@@ -399,6 +430,7 @@ onUnmounted(() => {
           <option value="book">TXT</option>
           <option value="zhihu">知乎</option>
           <option value="tieba">贴吧</option>
+          <option value="games">游戏</option>
         </select>
       </label>
       <button v-if="view === 'book'" type="button" @click="openBook">{{ book ? '换一本' : '打开 TXT' }}</button>
@@ -421,10 +453,12 @@ onUnmounted(() => {
         <button type="button" @click="enterView('book')"><strong>TXT 小说</strong><span>本地阅读</span></button>
         <button type="button" @click="enterView('zhihu')"><strong>知乎</strong><span>问答与文章</span></button>
         <button type="button" @click="enterView('tieba')"><strong>贴吧</strong><span>帖子与楼层</span></button>
+        <button type="button" @click="enterView('games')"><strong>游戏</strong><span>休闲小游戏 · 文字游戏</span></button>
       </div>
     </div>
     <ZhihuFeed v-else-if="view === 'zhihu' && settings" :settings="settings" />
     <TiebaFeed v-else-if="view === 'tieba'" />
+    <GameHub v-else-if="view === 'games'" @home="enterView('home')" />
     <div v-else-if="!book" class="empty-state">
       <h1>打开一本 TXT，开始阅读</h1>
       <p>小说仅在本地读取。可设置透明背景、翻页键与摸鱼操作。</p>

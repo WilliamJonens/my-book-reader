@@ -1,0 +1,1 @@
+import{P as e,T as t,it as n,y as r}from"./vendor-vue-DUfiv7JE.js";var i={class:`mb-1 font-kai text-note tracking-[0.5em] text-ink-faint`},a=t({__name:`SectionMark`,props:{text:{}},setup(t){return(a,o)=>(e(),r(`p`,i,n(t.text),1))}});export{a as t};

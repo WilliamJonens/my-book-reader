@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-vue-DUfiv7JE.js";function t(t,n=0){e(()=>{if(typeof document>`u`)return;let e=document.querySelectorAll(t);e.length!==0&&e[Math.min(Math.max(0,Math.trunc(n)),e.length-1)]?.focus()})}export{t};

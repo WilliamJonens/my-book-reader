@@ -50,20 +50,33 @@ export function createZhihuClient(getCookie: () => string) {
     return ['answer', 'article', 'pin', 'zvideo'].includes(value) ? value as ZhihuContentType : null
   }
 
+  /*** 评论表情映射只请求一次，避免展开每条评论时重复访问。 */
+  let stickerUrls: Record<string, string> | undefined
+
   return {
+    stickers: (): Promise<ZhihuResult<Record<string, string>>> => result(async () => {
+      if (stickerUrls) return stickerUrls
+      const body = await request('/api/v4/sticker-groups/1114161698310770688')
+      const stickers = Array.isArray(body.data?.stickers) ? body.data.stickers : []
+      stickerUrls = Object.fromEntries(stickers
+        .filter((sticker: Json) => typeof sticker.placeholder === 'string' && typeof sticker.static_image_url === 'string')
+        .map((sticker: Json) => [sticker.placeholder, sticker.static_image_url]))
+      return stickerUrls
+    }),
     image: (raw: string): Promise<ZhihuResult<string>> => result(async () => {
       const url = new URL(raw)
       if (url.protocol !== 'https:' || !/(^|\.)(zhimg\.com|zhihu\.com)$/.test(url.hostname)) {
         throw new Error('图片地址不属于知乎。')
       }
-      const response = await fetch(url, { headers: { Referer: 'https://www.zhihu.com/' } })
+      const response = await net.fetch(url.href, { headers: { Referer: 'https://www.zhihu.com/' } })
       if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('图片加载失败。')
       const bytes = Buffer.from(await response.arrayBuffer())
       if (bytes.length > 15 * 1024 * 1024) throw new Error('图片超过大小限制。')
       return `data:${response.headers.get('content-type')};base64,${bytes.toString('base64')}`
     }),
-    feed: (next?: string): Promise<ZhihuResult<ZhihuPage<ZhihuFeedItem>>> => result(async () => {
-      const path = next || '/api/v3/feed/topstory/recommend?limit=20&offset=0&desktop=true'
+    feed: (next?: string, refresh = false): Promise<ZhihuResult<ZhihuPage<ZhihuFeedItem>>> => result(async () => {
+      const entry = '/api/v3/feed/topstory/recommend?desktop=true&limit=20'
+      const path = next || (refresh ? `${entry}&action=up&t=${Date.now()}` : `${entry}&action=down&page_number=1`)
       const body = await request(path)
       const items = (Array.isArray(body.data) ? body.data : []).flatMap((entry: Json) => {
         const target = entry.target || {}
@@ -81,10 +94,7 @@ export function createZhihuClient(getCookie: () => string) {
           videoUrl: String(target.video?.play_url || '')
         }]
       })
-      const offset = Number(new URL(path, 'https://www.zhihu.com').searchParams.get('offset') || 0)
-      const following = paging(body) || (!body.paging?.is_end && items.length
-        ? `/api/v3/feed/topstory/recommend?limit=20&offset=${offset + 20}&desktop=true` : null)
-      return { items, next: following }
+      return { items, next: paging(body) }
     }),
     detail: (type: ZhihuContentType, id: string): Promise<ZhihuResult<ZhihuFeedItem>> => result(async () => {
       if (!/^\d+$/.test(id)) throw new Error('无效的内容编号。')

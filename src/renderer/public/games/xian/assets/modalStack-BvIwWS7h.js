@@ -1,0 +1,1 @@
+var e=[];function t(t){e.push(t)}function n(t){let n=e.indexOf(t);n>=0&&e.splice(n,1)}function r(){return e.length>0}function i(){let t=e[e.length-1];return t?.closable?(t.close(),!0):!1}export{n as i,r as n,t as r,i as t};

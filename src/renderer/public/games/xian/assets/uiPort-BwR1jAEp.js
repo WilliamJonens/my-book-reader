@@ -1,0 +1,1 @@
+var e=null;function t(t){e=t}function n(t){e?.breakthrough(t)}function r(t){e?.deathDialog(t)}function i(t){e?.offlineSummary(t)}function a(t){e?.reincarnation(t)}function o(){return e?.readReincarnation()??null}export{n as a,t as i,r as n,i as o,a as r,o as t};

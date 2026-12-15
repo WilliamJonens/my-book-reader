@@ -1,0 +1,1 @@
+import{Q as e}from"./vendor-vue-DUfiv7JE.js";import{n as t}from"./useGameClock-DMNyb2fV.js";function n(n=1e3){let r=e(Date.now());return t(()=>{r.value=Date.now()},n),r}export{n as t};

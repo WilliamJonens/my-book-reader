@@ -1,0 +1,1 @@
+function e(e,t,n){if(n<=0)return{index:-1,handled:!1};let r=-1;return e===`ArrowRight`?r=(t+1)%n:e===`ArrowLeft`?r=(t-1+n)%n:e===`Home`?r=0:e===`End`&&(r=n-1),{index:r,handled:r>=0}}export{e as t};

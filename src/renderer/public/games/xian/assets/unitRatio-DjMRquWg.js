@@ -1,0 +1,1 @@
+function e(e){return Number.isFinite(e)?Math.max(0,Math.min(1,e)):0}function t(t){return`${e(t)*100}%`}function n(e){return Number.isFinite(e)?Math.max(0,Math.min(100,e)):0}export{t as n,e as r,n as t};

@@ -1,0 +1,1 @@
+var e=/(\d[\d,.]*)\s+(?=[石铁尘株张载年次件层场阶枚缕时日]|万|亿|兆)/g;function t(t){return t.replace(e,`$1\xA0`)}export{t};

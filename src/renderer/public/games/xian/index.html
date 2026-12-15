@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="一款文字版修仙放置游戏。玄之又玄 · 众妙之门。" />
+    <!-- theme-color 由 src/core/theme.ts 在启动与主题切换时动态同步(亮/暗各一色) -->
+    <meta name="theme-color" content="#F3EFE4" />
+    <meta name="keywords" content="玄枢录,玄枢,修仙,修仙游戏,文字游戏,文字修仙,放置修仙,放置游戏" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="玄枢录" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="玄枢录 — 玄之又玄 · 众妙之门" />
+    <meta property="og:description" content="文字版修仙放置游戏" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- PWA「添加到主屏幕」:manifest 提供独立图标/全屏/启动画面(ISS-171) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>玄枢录</title>
+    <script>
+      // 首帧主题锁:显式「夜间/日间」由 theme.ts 写在独立小键(存档分片加密,首帧读不到),
+      // 绘制前定一下 <html data-theme>,别让暗色玩家的第一帧闪亮白。auto 不写,首帧走系统偏好。
+      try {
+        var _bt = localStorage.getItem("xuanshu.boot-theme");
+        if (_bt === "dark" || _bt === "light") document.documentElement.dataset.theme = _bt;
+      } catch (_e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="./assets/InkScene-BqdOsegz.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cegf962a.css">
+    <script type="module" crossorigin src="./assets/index-Ctx8JC78.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-vue-DUfiv7JE.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-COiEfhsA.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-crypto-C33Ik3yS.js">
+    <link rel="modulepreload" crossorigin href="./assets/content-ev-BLzBwyfw.js">
+    <link rel="modulepreload" crossorigin href="./assets/content-D_iZ7cIE.js">
+    <link rel="modulepreload" crossorigin href="./assets/player-CLTA678Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-62TeNfsI.js">
+    <link rel="modulepreload" crossorigin href="./assets/notify-BW_ZrJnV.js">
+    <link rel="modulepreload" crossorigin href="./assets/time-DfsmlWA1.js">
+    <link rel="modulepreload" crossorigin href="./assets/progress-DUg1dwUn.js">
+    <link rel="modulepreload" crossorigin href="./assets/settings-B2lOgms7.js">
+    <link rel="modulepreload" crossorigin href="./assets/equipSet-4tBN__sH.js">
+    <link rel="modulepreload" crossorigin href="./assets/smartKeep-BwG42u4s.js">
+    <link rel="modulepreload" crossorigin href="./assets/loreService-Ce_jE3qy.js">
+    <link rel="modulepreload" crossorigin href="./assets/mortalBias-Ct80-npO.js">
+    <link rel="modulepreload" crossorigin href="./assets/petPersonality-DbBbvLC3.js">
+    <link rel="modulepreload" crossorigin href="./assets/salvage-BiwDf9Ky.js">
+    <link rel="modulepreload" crossorigin href="./assets/inscription-ByJZgiaE.js">
+    <link rel="modulepreload" crossorigin href="./assets/loot-CbMSiw7x.js">
+    <link rel="modulepreload" crossorigin href="./assets/deck-BLk81785.js">
+    <link rel="modulepreload" crossorigin href="./assets/modalStack-BvIwWS7h.js">
+    <link rel="modulepreload" crossorigin href="./assets/earlyGameService-Dvjxb28s.js">
+    <link rel="modulepreload" crossorigin href="./assets/eventTier-Cm0OfugM.js">
+    <link rel="modulepreload" crossorigin href="./assets/linggenAffinity-ne4Yifpe.js">
+    <link rel="modulepreload" crossorigin href="./assets/gongfaService-ZUoFQ1wI.js">
+    <link rel="modulepreload" crossorigin href="./assets/fortuneChain-DtSZkkjC.js">
+    <link rel="modulepreload" crossorigin href="./assets/eventEngine-B7XTtKtX.js">
+    <link rel="modulepreload" crossorigin href="./assets/uiPort-BwR1jAEp.js">
+    <link rel="modulepreload" crossorigin href="./assets/apexCultivation-Dm_0GkO4.js">
+    <link rel="modulepreload" crossorigin href="./assets/gauntlet-E9aZD5As.js">
+    <link rel="modulepreload" crossorigin href="./assets/astronomy-CB3saxt6.js">
+    <link rel="modulepreload" crossorigin href="./assets/lifeTrialService-DtsqX10k.js">
+    <link rel="modulepreload" crossorigin href="./assets/identity-CeoXr_BV.js">
+    <link rel="modulepreload" crossorigin href="./assets/shortfallText-PJM-4Zww.js">
+    <link rel="modulepreload" crossorigin href="./assets/endgameService-DyO7cTpZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/samsaraService-UUa1Euve.js">
+    <link rel="modulepreload" crossorigin href="./assets/tribulationDecision-BSfblcJH.js">
+    <link rel="modulepreload" crossorigin href="./assets/buildSim-BE6stRCS.js">
+    <link rel="modulepreload" crossorigin href="./assets/celestialSim-BhzHkGkr.js">
+    <link rel="modulepreload" crossorigin href="./assets/worldGen-CwTHnz2B.js">
+    <link rel="modulepreload" crossorigin href="./assets/mortalWorldService-CBqmx9fT.js">
+    <link rel="modulepreload" crossorigin href="./assets/daoluService-CdVZ3mCa.js">
+    <link rel="modulepreload" crossorigin href="./assets/exploration-BG_HGXBw.js">
+    <link rel="modulepreload" crossorigin href="./assets/loadouts-FwtN2n1I.js">
+    <link rel="modulepreload" crossorigin href="./assets/singleWriter-CBYh57eW.js">
+    <link rel="modulepreload" crossorigin href="./assets/bounty-wrGEe183.js">
+    <link rel="modulepreload" crossorigin href="./assets/apprentice-Jl-wqSgj.js">
+    <link rel="modulepreload" crossorigin href="./assets/engine-DLz_Knea.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-DgTo8Tol.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-C-dmRHnb.js">
+    <link rel="modulepreload" crossorigin href="./assets/BaseModal-Dl1Nvzhv.js">
+    <link rel="modulepreload" crossorigin href="./assets/breakthrough-C9HubhmL.js">
+    <link rel="modulepreload" crossorigin href="./assets/GameIcon-CERq6vQl.js">
+    <link rel="modulepreload" crossorigin href="./assets/TapNumber-AzhOHl8A.js">
+    <link rel="modulepreload" crossorigin href="./assets/useProgressEta-HHbk7aUb.js">
+    <link rel="modulepreload" crossorigin href="./assets/_plugin-vue_export-helper-BDNMzG2s.js">
+    <link rel="modulepreload" crossorigin href="./assets/InkScene-CfHISaJV.js">
+    <link rel="modulepreload" crossorigin href="./assets/colorVar-6AnLwvha.js">
+  </head>
+
+  <!-- tabindex=-1 让程序化焦点能真正回到页首，而不进入 Tab 顺序。 -->
+  <body tabindex="-1">
+    <!--
+      首帧占位:Vue 挂载时会整块替换 #app 的内容,这一块只在"脚本还没到位"的那一瞬间可见
+      —— 冷启动、首次装 PWA、慢网络、离线首开。那几百毫秒里玩家看到的不该是一张空白宣纸,
+      而是本作的名与印(与欢迎页同一副字、同一枚朱砂印)。
+      顺带兜一层底:脚本真挂了(解析失败、老浏览器不认模块),这页也不会是空白。
+
+      样式只能内联在这里:此刻还没有 CSS。颜色是色板的手抄值(见 palette.spec.ts 的
+      「两处手抄关系」那条,index.html 也算一处),暗色另给一套。显式「夜间/日间」
+      由 head 内联脚本读独立小键定 data-theme(见下);auto 不写键,按系统偏好走。
+    -->
+    <div id="app">
+      <div class="boot">
+        <span class="boot-seal">道</span>
+        <p class="boot-title">玄枢录</p>
+        <p class="boot-sub">玄之又玄 · 众妙之门</p>
+      </div>
+    </div>
+    <style>#app{--boot-paper:243 239 228;--boot-ink:41 39 34;--boot-cinnabar:168 63 57}@media (prefers-color-scheme:dark){#app{--boot-paper:33 31 28;--boot-ink:232 226 210;--boot-cinnabar:255 119 115}}html[data-theme=dark] #app{--boot-paper:33 31 28;--boot-ink:232 226 210;--boot-cinnabar:255 119 115}html[data-theme=light] #app{--boot-paper:243 239 228;--boot-ink:41 39 34;--boot-cinnabar:168 63 57}#app .boot{background:rgb(var(--boot-paper));flex-direction:column;justify-content:center;align-items:center;gap:.35rem;font-family:Kaiti SC,STKaiti,KaiTi,Noto Serif SC,serif;display:flex;position:fixed;inset:0}#app .boot-seal{background:rgb(var(--boot-cinnabar));width:4.5rem;height:4.5rem;color:rgb(var(--boot-paper));border-radius:.75rem;place-items:center;font-size:2.6rem;line-height:1;display:grid}#app .boot-title{color:rgb(var(--boot-ink));letter-spacing:.3em;margin:1rem 0 0;font-size:2.1rem}#app .boot-sub{color:rgb(var(--boot-ink));opacity:.62;letter-spacing:.4em;margin:0;font-size:.75rem}</style>
+    <!--
+      这里**不挂任何外部统计** —— 页面不加载外部脚本、不发任何外部请求,
+      断网与联网的表现完全一致(隐私声明第六节那句"不接入任何第三方服务"因此是硬承诺)。
+
+      想知道使用情况就走**本地**:stores/pacingTelemetry 与 core/progress 的计数器都在存档里,
+      不上传、不联网;真要发出去,那是使用者自己的决定,不该由默认配置替他们做。
+    -->
+  </body>
+</html>

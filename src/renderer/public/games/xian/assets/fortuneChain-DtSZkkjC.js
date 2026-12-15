@@ -1,0 +1,1 @@
+import{n as e}from"./player-CLTA678Y.js";function t(t,n){let r=e(),i={...r.fortuneChoices,[t]:n};r.setFortuneChoices(i)}function n(e){for(let[t,n]of Object.entries({ft_sword_remnant:`swordsman`,ft_ancient_elixir:`alchemist`,ft_blood_contract:`arraymaster`,ft_beast_pledge:`hunter`}))if(e[t]===`take`)return n;return null}export{t as n,n as t};

@@ -1,0 +1,1 @@
+function e(e){let t=e.active?.interval,n=typeof t==`number`&&Number.isFinite(t)?Math.floor(t):1;return n<=1?`随身常在`:`每 ${n} 回合`}function t(t){return e(t)===`随身常在`}export{e as n,t};

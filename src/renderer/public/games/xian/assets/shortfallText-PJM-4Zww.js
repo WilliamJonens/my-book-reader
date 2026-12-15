@@ -1,0 +1,1 @@
+function e(e){let t=e.filter(e=>e.name.length>0&&e.amount.length>0).map(e=>`${e.name} ${e.amount}`);return t.length===0?``:`尚差 ${t.join(` · `)}`}function t(t,n){let r=e(n);return r?`${t} —— ${r}`:t}export{t};
